@@ -568,7 +568,52 @@
             pieces = pieces.concat(newPieces);
             cancelAnimationFrame(animationFrame);
             updateConfetti();
-        }
+        }// ===== CUSTOM DATA FROM LINK (name, message, photos) =====
+function applyCustomization() {
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('name');
+  const msg = params.get('msg');
+  const photo1 = params.get('photo1');
+  const photo2 = params.get('photo2');
+  const photo3 = params.get('photo3');
+  const photo4 = params.get('photo4');
+
+  // Photo 1 -> avatar + hint popup image
+  if (photo1) {
+    document.querySelectorAll('.avatar-container img, #hint-modal img')
+      .forEach(img => img.src = photo1);
+  }
+
+  // Photo 2,3,4 -> memories carousel
+  const slideImgs = document.querySelectorAll('#carousel-track .slide img');
+  if (photo2 && slideImgs[0]) slideImgs[0].src = photo2;
+  if (photo3 && slideImgs[1]) slideImgs[1].src = photo3;
+  if (photo4 && slideImgs[2]) slideImgs[2].src = photo4;
+
+  // Name -> titles
+  if (name) {
+    const ageTitle = document.querySelector('#screen-age .header-title');
+    if (ageTitle) ageTitle.textContent = `Happy Birthday ${name} 🎀`;
+
+    const letterHeading = document.querySelector('#screen-letter .letter-content h4');
+    if (letterHeading) letterHeading.textContent = `Happy Birthday, ${name} ❤️`;
+  }
+
+  // Custom message -> letter body
+  if (msg) {
+    const letterBody = document.querySelector('#screen-letter .letter-content');
+    if (letterBody) {
+      const heading = letterBody.querySelector('h4');
+      letterBody.innerHTML = '';
+      if (heading) letterBody.appendChild(heading);
+      const p = document.createElement('p');
+      p.textContent = msg;
+      letterBody.appendChild(p);
+    }
+  }
+}
+
+applyCustomization();
     </script>
 </body>
 </html>
